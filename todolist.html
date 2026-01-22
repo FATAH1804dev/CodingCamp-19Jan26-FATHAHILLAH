@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Todotify - Daily Focus</title>
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+    <header class="site-header">
+        <div class="brand">
+            <span class="brand-mark">To</span>
+            <span class="brand-text">Todotify</span>
+        </div>
+        <button class="pill-button" type="button">Stay Focused</button>
+    </header>
+
+    <main class="page">
+        <section class="hero">
+            <div class="hero-eyebrow">Daily Focus Studio</div>
+            <h1>Build a plan that fits your day, not the other way around.</h1>
+            <p>
+                Keep your tasks calm and clear. Add a due date, track what is next, and stay
+                present with a clean list you can actually finish.
+            </p>
+        </section>
+
+        <section class="board">
+            <div class="board-header">
+                <div>
+                    <h2>Today</h2>
+                    <p id="today-date">Loading date...</p>
+                </div>
+                <div class="filter-group" role="group" aria-label="Filter tasks">
+                    <button class="filter-btn is-active" type="button" data-filter="all">All</button>
+                    <button class="filter-btn" type="button" data-filter="active">Active</button>
+                    <button class="filter-btn" type="button" data-filter="done">Done</button>
+                </div>
+            </div>
+
+            <form class="task-form" id="task-form" novalidate>
+                <div class="field">
+                    <label for="task-title">Task</label>
+                    <input
+                        id="task-title"
+                        name="title"
+                        type="text"
+                        placeholder="Example: Review project notes"
+                        autocomplete="off"
+                        required
+                    />
+                </div>
+                <div class="field">
+                    <label for="task-date">Date</label>
+                    <input id="task-date" name="date" type="date" required />
+                </div>
+                <button class="primary-btn" type="submit">Add Task</button>
+                <p class="form-error" id="form-error" role="alert"></p>
+            </form>
+
+            <ul class="task-list" id="task-list" aria-live="polite"></ul>
+            <div class="empty-state" id="empty-state">No tasks yet. Add your first focus item.</div>
+        </section>
+    </main>
+
+    <script src="js/app.js" defer></script>
+</body>
+</html>
